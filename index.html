@@ -13,7 +13,7 @@
     body {
       font-family: 'Open Sans', sans-serif;
       font-weight: 300;
-      background: #F7F6F2;
+      background: #FFFFFF;
       color: #212121;
       overflow: hidden;
       -webkit-font-smoothing: antialiased;
@@ -31,14 +31,11 @@
       overflow: hidden;
     }
 
-    /* Ivory background with subtle warm gradients */
+    /* White background */
     .hero-bg {
       position: absolute;
       inset: 0;
-      background:
-        radial-gradient(ellipse 60% 55% at 52% 46%, #EDE8DF 0%, transparent 65%),
-        radial-gradient(ellipse 80% 50% at 50% 72%, #E4DDD4 0%, transparent 70%),
-        linear-gradient(170deg, #F2EFE9 0%, #F7F6F2 50%, #F0EDE6 100%);
+      background: #FFFFFF;
     }
 
     /* subtle grain texture */
@@ -155,7 +152,7 @@
       height: 100%;
       z-index: 2;
       opacity: 0.55;
-      mix-blend-mode: normal;
+      mix-blend-mode: screen;
       pointer-events: none;
     }
 
@@ -354,7 +351,7 @@
 <script>
 (function() {
   const canvas = document.getElementById('shader-bg');
-  const gl = canvas.getContext('webgl');
+  const gl = canvas.getContext('webgl', { alpha: true, premultipliedAlpha: false });
   if (!gl) return;
 
   const vsSource = `
@@ -417,8 +414,8 @@
       space.x += random(space.y * warpFrequency + iTime * warpSpeed + 2.0) * warpAmplitude * horizontalFade;
 
       vec4 lines = vec4(0.0);
-      vec4 bgColor1 = vec4(0.1, 0.1, 0.3, 1.0);
-      vec4 bgColor2 = vec4(0.3, 0.1, 0.5, 1.0);
+      vec4 bgColor1 = vec4(1.0, 1.0, 1.0, 0.0);
+      vec4 bgColor2 = vec4(1.0, 1.0, 1.0, 0.0);
 
       for(int l = 0; l < linesPerGroup; l++) {
         float normalizedLineIndex = float(l) / float(linesPerGroup);
@@ -486,6 +483,8 @@
   }
   window.addEventListener('resize', resize);
   resize();
+
+  gl.clearColor(1.0, 1.0, 1.0, 0.0);
 
   const startTime = Date.now();
   function render() {
