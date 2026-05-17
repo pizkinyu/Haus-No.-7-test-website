@@ -1,0 +1,507 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>HAUS NO.7 — Timeless Urban Objects</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;0,600;0,700;1,300;1,400&family=Open+Sans:wght@300;400;500;600&family=Marcellus&display=swap" rel="stylesheet" />
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    html, body { width: 100%; height: 100%; }
+    body {
+      font-family: 'Open Sans', sans-serif;
+      font-weight: 300;
+      background: #F7F6F2;
+      color: #212121;
+      overflow: hidden;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    /* ── HERO ── */
+    .hero {
+      position: relative;
+      width: 100vw;
+      height: 100vh;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      overflow: hidden;
+    }
+
+    /* Ivory background with subtle warm gradients */
+    .hero-bg {
+      position: absolute;
+      inset: 0;
+      background:
+        radial-gradient(ellipse 60% 55% at 52% 46%, #EDE8DF 0%, transparent 65%),
+        radial-gradient(ellipse 80% 50% at 50% 72%, #E4DDD4 0%, transparent 70%),
+        linear-gradient(170deg, #F2EFE9 0%, #F7F6F2 50%, #F0EDE6 100%);
+    }
+
+    /* subtle grain texture */
+    .hero-bg::after {
+      content: '';
+      position: absolute;
+      inset: 0;
+      opacity: 0.025;
+      background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 512 512' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+      background-size: 200px 200px;
+      pointer-events: none;
+    }
+
+    /* gold accent line at bottom */
+    .gold-line {
+      position: absolute;
+      bottom: 0; left: 0; right: 0;
+      height: 2px;
+      background: linear-gradient(90deg, transparent, #C1A379 30%, #C1A379 70%, transparent);
+    }
+
+    /* ── NAV ── */
+    .nav {
+      position: absolute;
+      top: 0; left: 0; right: 0;
+      padding: 32px 48px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      z-index: 10;
+    }
+    .nav-menu {
+      display: flex; align-items: center; gap: 8px;
+      font-family: 'Open Sans', sans-serif;
+      font-size: 11px; font-weight: 500;
+      letter-spacing: 0.18em; text-transform: uppercase;
+      color: #212121; cursor: pointer;
+      opacity: 0.6;
+      transition: opacity 200ms ease;
+    }
+    .nav-menu:hover { opacity: 1; }
+    .nav-logo {
+      position: absolute; left: 50%; transform: translateX(-50%);
+    }
+    .nav-logo img {
+      height: 36px; width: auto;
+      display: block;
+    }
+    .nav-cta {
+      font-family: 'Open Sans', sans-serif;
+      font-size: 11px; font-weight: 500;
+      letter-spacing: 0.18em; text-transform: uppercase;
+      color: #212121; cursor: pointer;
+      opacity: 0.6;
+      display: flex; align-items: center; gap: 5px;
+      transition: opacity 200ms ease;
+    }
+    .nav-cta:hover { opacity: 1; }
+
+    /* ── COUNTER top right ── */
+    .counter {
+      position: absolute;
+      top: 50%;
+      right: 48px;
+      transform: translateY(-50%);
+      display: flex; align-items: center; gap: 6px;
+      font-family: 'Open Sans', sans-serif;
+      font-size: 10px; font-weight: 400;
+      color: rgba(33,33,33,0.35);
+      letter-spacing: 0.1em;
+      z-index: 10;
+    }
+    .counter-sep { color: rgba(33,33,33,0.2); }
+
+    /* ── SINCE ── */
+    .since {
+      position: absolute;
+      bottom: 32px; left: 48px;
+      font-family: 'Open Sans', sans-serif;
+      font-size: 10px; font-weight: 400;
+      color: rgba(33,33,33,0.35);
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      z-index: 10;
+    }
+
+    /* ── SCROLL DOT ── */
+    .scroll-dot {
+      position: absolute;
+      bottom: 36px; left: 50%;
+      transform: translateX(-50%);
+      width: 4px; height: 4px; border-radius: 50%;
+      background: #C1A379;
+      z-index: 10;
+    }
+
+    /* ── TAGLINE bottom right ── */
+    .tagline-right {
+      position: absolute;
+      bottom: 32px; right: 48px;
+      font-family: 'Marcellus', serif;
+      font-size: 10px;
+      color: rgba(33,33,33,0.35);
+      letter-spacing: 0.18em;
+      text-transform: uppercase;
+      z-index: 10;
+    }
+
+    /* ── SHADER CANVAS ── */
+    #shader-bg {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      z-index: 2;
+      opacity: 0.55;
+      mix-blend-mode: normal;
+      pointer-events: none;
+    }
+
+    /* ── GOLD ORNAMENT ── */
+    .ornament {
+      position: absolute;
+      bottom: 60px; left: 50%;
+      transform: translateX(-50%);
+      width: 320px; height: 200px;
+      pointer-events: none;
+      z-index: 4;
+    }
+
+    /* ── MAIN HEADING ── */
+    .hero-text {
+      position: relative;
+      z-index: 5;
+      text-align: center;
+      line-height: 0.93;
+      user-select: none;
+      margin-top: -20px;
+    }
+    .hero-text h1 {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: clamp(56px, 8.5vw, 118px);
+      font-weight: 300;
+      font-style: italic;
+      letter-spacing: 0.04em;
+      color: #212121;
+      text-transform: uppercase;
+    }
+    .hero-text h1 .line { display: block; }
+    .hero-text h1 .accent { color: #C1A379; font-style: normal; }
+
+    /* inline image thumbnail */
+    .inline-img {
+      display: inline-block;
+      width: clamp(60px, 7vw, 96px);
+      height: clamp(38px, 4.5vw, 62px);
+      border-radius: 3px;
+      overflow: hidden;
+      vertical-align: middle;
+      margin: 0 8px;
+      position: relative;
+      top: -4px;
+      background: #212121;
+    }
+    .inline-img svg { width: 100%; height: 100%; display: block; }
+
+    /* gold rule */
+    .gold-rule {
+      width: 40px; height: 1px;
+      background: #C1A379;
+      margin: 28px auto 0;
+    }
+  </style>
+</head>
+<body>
+
+<section class="hero">
+
+  <div class="hero-bg"></div>
+
+  <!-- WebGL Shader Background -->
+  <canvas id="shader-bg"></canvas>
+
+  <!-- Gold ornament SVG (replaces teal hand) -->
+  <div class="ornament">
+    <svg viewBox="0 0 320 200" xmlns="http://www.w3.org/2000/svg" style="width:100%;height:100%;">
+      <defs>
+        <radialGradient id="gold-glow" cx="50%" cy="55%" r="50%">
+          <stop offset="0%" stop-color="#C1A379" stop-opacity="0.18"/>
+          <stop offset="100%" stop-color="#C1A379" stop-opacity="0"/>
+        </radialGradient>
+        <radialGradient id="gold-core" cx="50%" cy="40%" r="35%">
+          <stop offset="0%" stop-color="#D4B896" stop-opacity="0.22"/>
+          <stop offset="100%" stop-color="#C1A379" stop-opacity="0"/>
+        </radialGradient>
+        <filter id="gblur"><feGaussianBlur stdDeviation="14"/></filter>
+        <filter id="gblur2"><feGaussianBlur stdDeviation="6"/></filter>
+      </defs>
+      <!-- outer warm glow -->
+      <ellipse cx="160" cy="130" rx="160" ry="100" fill="url(#gold-glow)" filter="url(#gblur)"/>
+      <!-- arc shape — elegant serif-inspired curve -->
+      <path
+        d="M 70 60
+           C 70 60, 58 60, 58 100
+           L 58 155
+           C 58 185, 88 200, 118 197
+           C 140 195, 155 180, 160 165
+           C 165 180, 180 195, 202 197
+           C 232 200, 262 185, 262 155
+           L 262 100
+           C 262 60, 250 60, 250 60
+           C 250 60, 238 60, 238 100
+           L 238 145
+           C 238 168, 222 178, 205 176
+           C 188 174, 178 160, 178 145
+           L 178 72
+           C 178 58, 160 50, 160 50
+           C 160 50, 142 58, 142 72
+           L 142 145
+           C 142 160, 132 174, 115 176
+           C 98 178, 82 168, 82 145
+           L 82 100
+           C 82 60, 70 60, 70 60 Z"
+        fill="none"
+        stroke="#C1A379"
+        stroke-width="1.5"
+        filter="url(#gblur2)"
+        opacity="0.5"
+      />
+      <!-- inner warm arc -->
+      <path
+        d="M 105 120 C 105 175, 135 192, 160 192 C 185 192, 215 175, 215 120"
+        fill="none"
+        stroke="#C1A379"
+        stroke-width="2"
+        filter="url(#gblur2)"
+        opacity="0.35"
+      />
+      <ellipse cx="160" cy="168" rx="44" ry="28" fill="url(#gold-core)" filter="url(#gblur)" opacity="0.9"/>
+    </svg>
+  </div>
+
+  <!-- NAV -->
+  <nav class="nav">
+    <div class="nav-menu">
+      <svg width="16" height="11" viewBox="0 0 16 11" fill="none">
+        <line x1="0" y1="1" x2="16" y2="1" stroke="#212121" stroke-width="1.2"/>
+        <line x1="0" y1="5.5" x2="16" y2="5.5" stroke="#212121" stroke-width="1.2"/>
+        <line x1="0" y1="10" x2="16" y2="10" stroke="#212121" stroke-width="1.2"/>
+      </svg>
+      Menu
+    </div>
+    <div class="nav-logo">
+      <img src="Logo 2 lines high res.png" alt="HAUS NO.7" />
+    </div>
+    <div class="nav-cta">Let's chat →</div>
+  </nav>
+
+  <!-- KV | AW | 3P counter -->
+  <div class="counter">
+    <span>KV</span>
+    <span class="counter-sep">|</span>
+    <span>AW</span>
+    <span class="counter-sep">|</span>
+    <span>3P</span>
+  </div>
+
+  <!-- MAIN HEADING -->
+  <div class="hero-text">
+    <h1>
+      <span class="line">WE ARE A</span>
+      <span class="line">DESIGN <span class="accent">—</span> LED</span>
+      <span class="line">
+        LIFESTYLE
+        <span class="inline-img">
+          <svg viewBox="0 0 96 62" xmlns="http://www.w3.org/2000/svg">
+            <rect width="96" height="62" fill="#212121"/>
+            <rect width="96" height="62" fill="url(#obj-grad)"/>
+            <defs>
+              <radialGradient id="obj-grad" cx="40%" cy="45%" r="55%">
+                <stop offset="0%" stop-color="#3a2e20" stop-opacity="0.9"/>
+                <stop offset="100%" stop-color="#0d0b08"/>
+              </radialGradient>
+            </defs>
+            <!-- object silhouette — minimal vase -->
+            <ellipse cx="48" cy="24" rx="14" ry="10" fill="rgba(193,163,121,0.25)"/>
+            <rect x="42" y="24" width="12" height="22" rx="0" fill="rgba(193,163,121,0.18)"/>
+            <ellipse cx="48" cy="46" rx="18" ry="6" fill="rgba(193,163,121,0.22)"/>
+            <!-- gold highlight -->
+            <ellipse cx="42" cy="20" rx="5" ry="3" fill="rgba(212,184,150,0.3)" transform="rotate(-20 42 20)"/>
+          </svg>
+        </span>
+      </span>
+      <span class="line">BRAND</span>
+    </h1>
+    <div class="gold-rule"></div>
+  </div>
+
+  <!-- Since -->
+  <div class="since">Est. 2025</div>
+
+  <!-- Scroll dot -->
+  <div class="scroll-dot"></div>
+
+  <!-- Tagline -->
+  <div class="tagline-right">Timeless Urban Objects</div>
+
+  <!-- Bottom gold line -->
+  <div class="gold-line"></div>
+
+</section>
+
+<script>
+(function() {
+  const canvas = document.getElementById('shader-bg');
+  const gl = canvas.getContext('webgl');
+  if (!gl) return;
+
+  const vsSource = `
+    attribute vec4 aVertexPosition;
+    void main() {
+      gl_Position = aVertexPosition;
+    }
+  `;
+
+  const fsSource = `
+    precision highp float;
+    uniform vec2 iResolution;
+    uniform float iTime;
+
+    const float overallSpeed = 0.2;
+    const float gridSmoothWidth = 0.015;
+    const float axisWidth = 0.05;
+    const float majorLineWidth = 0.025;
+    const float minorLineWidth = 0.0125;
+    const float majorLineFrequency = 5.0;
+    const float minorLineFrequency = 1.0;
+    const float scale = 5.0;
+    const vec4 lineColor = vec4(0.4, 0.2, 0.8, 1.0);
+    const float minLineWidth = 0.01;
+    const float maxLineWidth = 0.2;
+    const float lineSpeed = 1.0 * overallSpeed;
+    const float lineAmplitude = 1.0;
+    const float lineFrequency = 0.2;
+    const float warpSpeed = 0.2 * overallSpeed;
+    const float warpFrequency = 0.5;
+    const float warpAmplitude = 1.0;
+    const float offsetFrequency = 0.5;
+    const float offsetSpeed = 1.33 * overallSpeed;
+    const float minOffsetSpread = 0.6;
+    const float maxOffsetSpread = 2.0;
+    const int linesPerGroup = 16;
+
+    #define drawCircle(pos, radius, coord) smoothstep(radius + gridSmoothWidth, radius, length(coord - (pos)))
+    #define drawSmoothLine(pos, halfWidth, t) smoothstep(halfWidth, 0.0, abs(pos - (t)))
+    #define drawCrispLine(pos, halfWidth, t) smoothstep(halfWidth + gridSmoothWidth, halfWidth, abs(pos - (t)))
+    #define drawPeriodicLine(freq, width, t) drawCrispLine(freq / 2.0, width, abs(mod(t, freq) - (freq) / 2.0))
+
+    float random(float t) {
+      return (cos(t) + cos(t * 1.3 + 1.3) + cos(t * 1.4 + 1.4)) / 3.0;
+    }
+
+    float getPlasmaY(float x, float horizontalFade, float offset) {
+      return random(x * lineFrequency + iTime * lineSpeed) * horizontalFade * lineAmplitude + offset;
+    }
+
+    void main() {
+      vec2 fragCoord = gl_FragCoord.xy;
+      vec2 uv = fragCoord.xy / iResolution.xy;
+      vec2 space = (fragCoord - iResolution.xy / 2.0) / iResolution.x * 2.0 * scale;
+
+      float horizontalFade = 1.0 - (cos(uv.x * 6.28) * 0.5 + 0.5);
+      float verticalFade = 1.0 - (cos(uv.y * 6.28) * 0.5 + 0.5);
+
+      space.y += random(space.x * warpFrequency + iTime * warpSpeed) * warpAmplitude * (0.5 + horizontalFade);
+      space.x += random(space.y * warpFrequency + iTime * warpSpeed + 2.0) * warpAmplitude * horizontalFade;
+
+      vec4 lines = vec4(0.0);
+      vec4 bgColor1 = vec4(0.1, 0.1, 0.3, 1.0);
+      vec4 bgColor2 = vec4(0.3, 0.1, 0.5, 1.0);
+
+      for(int l = 0; l < linesPerGroup; l++) {
+        float normalizedLineIndex = float(l) / float(linesPerGroup);
+        float offsetTime = iTime * offsetSpeed;
+        float offsetPosition = float(l) + space.x * offsetFrequency;
+        float rand = random(offsetPosition + offsetTime) * 0.5 + 0.5;
+        float halfWidth = mix(minLineWidth, maxLineWidth, rand * horizontalFade) / 2.0;
+        float offset = random(offsetPosition + offsetTime * (1.0 + normalizedLineIndex)) * mix(minOffsetSpread, maxOffsetSpread, horizontalFade);
+        float linePosition = getPlasmaY(space.x, horizontalFade, offset);
+        float line = drawSmoothLine(linePosition, halfWidth, space.y) / 2.0 + drawCrispLine(linePosition, halfWidth * 0.15, space.y);
+
+        float circleX = mod(float(l) + iTime * lineSpeed, 25.0) - 12.0;
+        vec2 circlePosition = vec2(circleX, getPlasmaY(circleX, horizontalFade, offset));
+        float circle = drawCircle(circlePosition, 0.01, space) * 4.0;
+
+        line = line + circle;
+        lines += line * lineColor * rand;
+      }
+
+      vec4 fragColor = mix(bgColor1, bgColor2, uv.x);
+      fragColor *= verticalFade;
+      fragColor.a = 1.0;
+      fragColor += lines;
+
+      gl_FragColor = fragColor;
+    }
+  `;
+
+  function loadShader(type, source) {
+    const shader = gl.createShader(type);
+    gl.shaderSource(shader, source);
+    gl.compileShader(shader);
+    if (!gl.getShaderParameter(shader, gl.COMPILE_STATUS)) {
+      console.error('Shader error:', gl.getShaderInfoLog(shader));
+      gl.deleteShader(shader);
+      return null;
+    }
+    return shader;
+  }
+
+  const vertexShader = loadShader(gl.VERTEX_SHADER, vsSource);
+  const fragmentShader = loadShader(gl.FRAGMENT_SHADER, fsSource);
+  const program = gl.createProgram();
+  gl.attachShader(program, vertexShader);
+  gl.attachShader(program, fragmentShader);
+  gl.linkProgram(program);
+
+  if (!gl.getProgramParameter(program, gl.LINK_STATUS)) {
+    console.error('Program link error:', gl.getProgramInfoLog(program));
+    return;
+  }
+
+  const positionBuffer = gl.createBuffer();
+  gl.bindBuffer(gl.ARRAY_BUFFER, positionBuffer);
+  gl.bufferData(gl.ARRAY_BUFFER, new Float32Array([-1,-1, 1,-1, -1,1, 1,1]), gl.STATIC_DRAW);
+
+  const vertexPosition = gl.getAttribLocation(program, 'aVertexPosition');
+  const uResolution = gl.getUniformLocation(program, 'iResolution');
+  const uTime = gl.getUniformLocation(program, 'iTime');
+
+  function resize() {
+    canvas.width = window.innerWidth;
+    canvas.height = window.innerHeight;
+    gl.viewport(0, 0, canvas.width, canvas.height);
+  }
+  window.addEventListener('resize', resize);
+  resize();
+
+  const startTime = Date.now();
+  function render() {
+    const t = (Date.now() - startTime) / 1000;
+    gl.clear(gl.COLOR_BUFFER_BIT);
+    gl.useProgram(program);
+    gl.uniform2f(uResolution, canvas.width, canvas.height);
+    gl.uniform1f(uTime, t);
+    gl.bindBuffer(gl.ARRAY_BUFFER, positionBuffer);
+    gl.vertexAttribPointer(vertexPosition, 2, gl.FLOAT, false, 0, 0);
+    gl.enableVertexAttribArray(vertexPosition);
+    gl.drawArrays(gl.TRIANGLE_STRIP, 0, 4);
+    requestAnimationFrame(render);
+  }
+  requestAnimationFrame(render);
+})();
+</script>
+</body>
+</html>
